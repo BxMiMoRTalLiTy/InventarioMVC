@@ -1,0 +1,45 @@
+﻿@model InventarioMVC.Models.Producto
+
+@{
+    ViewData["Title"] = "Detalles";
+}
+
+<h1>Detalles del Producto</h1>
+<hr />
+
+<div class="row">
+    <div class="col-md-4">
+
+        @if (!string.IsNullOrEmpty(Model.RutaImagen))
+        {
+            <img src="@Model.RutaImagen" width="250" style="border:2px solid #444; padding:4px; border-radius:8px;" />
+        }
+        else
+        {
+            <p class="text-muted">Sin imagen disponible</p>
+        }
+
+    </div>
+
+    <div class="col-md-8">
+        <dl class="row">
+            <dt class="col-sm-3">Nombre</dt>
+            <dd class="col-sm-9">@Model.Nombre</dd>
+
+            <dt class="col-sm-3">Precio</dt>
+            <dd class="col-sm-9">$@Model.Precio</dd>
+
+            <dt class="col-sm-3">Stock</dt>
+            <dd class="col-sm-9">@Model.Stock</dd>
+
+            <dt class="col-sm-3">Categoría</dt>
+            <dd class="col-sm-9">@Model.Categoria?.Nombre</dd>
+        </dl>
+    </div>
+</div>
+
+<div style="margin-top:20px;">
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Editar</a>
+    <a asp-action="Index" class="btn btn-secondary">Volver</a>
+</div>
+

@@ -1,0 +1,46 @@
+﻿@model InventarioMVC.Models.Producto
+
+@{
+    ViewData["Title"] = "Eliminar";
+}
+
+<h1>Eliminar Producto</h1>
+<h3>¿Seguro que deseas eliminar este producto?</h3>
+<hr />
+
+<div class="row">
+    <div class="col-md-4">
+
+        @if (!string.IsNullOrEmpty(Model.RutaImagen))
+        {
+            <img src="@Model.RutaImagen" width="200" style="border:2px solid #c00; padding:4px; border-radius:8px;" />
+        }
+        else
+        {
+            <p class="text-muted">Sin imagen disponible</p>
+        }
+
+    </div>
+
+    <div class="col-md-8">
+        <dl class="row">
+            <dt class="col-sm-3">Nombre</dt>
+            <dd class="col-sm-9">@Model.Nombre</dd>
+
+            <dt class="col-sm-3">Precio</dt>
+            <dd class="col-sm-9">@Model.Precio</dd>
+
+            <dt class="col-sm-3">Stock</dt>
+            <dd class="col-sm-9">@Model.Stock</dd>
+
+            <dt class="col-sm-3">Categoría</dt>
+            <dd class="col-sm-9">@Model.Categoria?.Nombre</dd>
+        </dl>
+    </div>
+</div>
+
+<form asp-action="Delete" style="margin-top:20px;">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

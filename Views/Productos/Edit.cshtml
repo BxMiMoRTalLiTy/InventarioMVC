@@ -1,0 +1,49 @@
+﻿@model InventarioMVC.Models.Producto
+
+<form asp-action="Edit" enctype="multipart/form-data">
+
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group">
+        <label asp-for="Nombre"></label>
+        <input asp-for="Nombre" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Precio"></label>
+        <input asp-for="Precio" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Stock"></label>
+        <input asp-for="Stock" class="form-control" />
+    </div>
+
+    <div class="form-group">
+        <label asp-for="CategoriaId"></label>
+        <select asp-for="CategoriaId" asp-items="ViewBag.CategoriaId" class="form-control"></select>
+    </div>
+
+    <div class="form-group">
+        <label>Imagen actual</label><br />
+        @if (!string.IsNullOrEmpty(Model.RutaImagen))
+        {
+            <img src="@Model.RutaImagen" width="100" style="border:1px solid #ccc;" />
+        }
+        else
+        {
+            <span class="text-muted">Sin imagen registrada</span>
+        }
+    </div>
+
+    <div class="form-group">
+        <label>Cambiar imagen</label>
+        <input type="file" name="imagen" class="form-control" accept="image/*" />
+        <span class="text-info">Dejar vacío para conservar la imagen actual.</span>
+    </div>
+
+    <br />
+    <button type="submit" class="btn btn-primary">Guardar</button>
+
+</form>
+
